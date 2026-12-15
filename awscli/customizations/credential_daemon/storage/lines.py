@@ -835,8 +835,8 @@ def _shown(name):
 
 
 def migrate_question(profiles):
-    """The first line of aws configure migrate-to-credential-daemon's plan
-    for ``profiles``, the names of the profiles it moves."""
+    """The first line of ``ConfigureMigrateToCredentialDaemonCommand``'s
+    plan for ``profiles``, the names of the profiles it moves."""
     if len(profiles) == 1:
         (profile,) = profiles
         return (

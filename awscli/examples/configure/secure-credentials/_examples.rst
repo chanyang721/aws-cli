@@ -1,8 +1,8 @@
 **Example 1: To move a profile's access keys into the credential daemon**
 
-The following ``migrate-to-credential-daemon`` example moves the keys of profile ``ci`` from ``~/.aws/credentials`` into the credential daemon. ::
+The following ``secure-credentials`` example moves the keys of profile ``ci`` from ``~/.aws/credentials`` into the credential daemon. ::
 
-    aws configure migrate-to-credential-daemon \
+    aws configure secure-credentials \
         --profile ci
 
 Output::
@@ -19,9 +19,9 @@ Output::
 
 **Example 2: To move a profile's access keys from a script**
 
-The following ``migrate-to-credential-daemon`` example moves the keys of profile ``ci`` without asking. Without a terminal, ``--yes`` is required. ::
+The following ``secure-credentials`` example moves the keys of profile ``ci`` without asking. Without a terminal, ``--yes`` is required. ::
 
-    aws configure migrate-to-credential-daemon \
+    aws configure secure-credentials \
         --profile ci \
         --yes
 
@@ -38,7 +38,7 @@ Output::
 
 **Example 3: To move a profile that another profile uses through source_profile**
 
-The following ``migrate-to-credential-daemon`` example moves the keys of profile ``ci``, which profile ``admin`` uses to assume a role. ``~/.aws/config`` has::
+The following ``secure-credentials`` example moves the keys of profile ``ci``, which profile ``admin`` uses to assume a role. ``~/.aws/config`` has::
 
     [profile admin]
     role_arn = arn:aws:iam::123456789012:role/Admin
@@ -46,7 +46,7 @@ The following ``migrate-to-credential-daemon`` example moves the keys of profile
 
 The keys are removed from the files, and ``admin`` gets them from the credential daemon through ``ci``. ::
 
-    aws configure migrate-to-credential-daemon \
+    aws configure secure-credentials \
         --profile ci \
         --yes
 
@@ -65,9 +65,9 @@ Output::
 
 **Example 4: To pick the profiles to move**
 
-The following ``migrate-to-credential-daemon`` example lists the profiles that have access keys in the files, all checked. Here ``legacy`` is unchecked with space before enter; the list then closes and the plan names the profiles that move. ::
+The following ``secure-credentials`` example lists the profiles that have access keys in the files, all checked. Here ``legacy`` is unchecked with space before enter; the list then closes and the plan names the profiles that move. ::
 
-    aws configure migrate-to-credential-daemon
+    aws configure secure-credentials
 
 Output::
 
@@ -95,9 +95,9 @@ After enter::
 
 **Example 5: To move every profile**
 
-The following ``migrate-to-credential-daemon`` example moves every profile that has access keys in the files. Profile ``dev`` has a key pair and ``role_arn``, so it isn't moved. ::
+The following ``secure-credentials`` example moves every profile that has access keys in the files. Profile ``dev`` has a key pair and ``role_arn``, so it isn't moved. ::
 
-    aws configure migrate-to-credential-daemon \
+    aws configure secure-credentials \
         --all
 
 Output::
@@ -118,13 +118,13 @@ Output::
     Removed the old keys for profile 'ci' from ~/.aws/credentials [ci].
     Moved 2 profiles.
 
-From a script, add ``--yes``: ``aws configure migrate-to-credential-daemon --all --yes``.
+From a script, add ``--yes``: ``aws configure secure-credentials --all --yes``.
 
 **Example 6: To move every profile when no profile has access keys**
 
-The following ``migrate-to-credential-daemon`` example runs on a machine whose profiles have no access keys in the files. ::
+The following ``secure-credentials`` example runs on a machine whose profiles have no access keys in the files. ::
 
-    aws configure migrate-to-credential-daemon \
+    aws configure secure-credentials \
         --all
 
 Output::

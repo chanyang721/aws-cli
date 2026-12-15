@@ -225,7 +225,7 @@ def migrate(
     client=None,
     writer=None,
 ):
-    """aws configure migrate-to-credential-daemon, with a terminal when
+    """aws configure secure-credentials, with a terminal when
     ``tty``, answering ``answer`` (or raising it) at the question, and
     ``picker`` (a ``Picker``) at the list; ``client`` and ``writer`` replace
     the command's own."""
@@ -1121,7 +1121,7 @@ class TestNotMoved:
         # before the command runs.
         before = snapshot(home)
         capsys.readouterr()
-        argv = ['configure', 'migrate-to-credential-daemon', '--yes']
+        argv = ['configure', 'secure-credentials', '--yes']
         rc = create_clidriver().main([*argv, '--profile', 'ci'])
         assert rc == 253
         assert capsys.readouterr().err.strip() == (

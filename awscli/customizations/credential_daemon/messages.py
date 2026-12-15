@@ -712,7 +712,7 @@ def print_preview_notice():
       refusals and release checks;
     - before each question about where to store credentials (``aws
       login``, and ``aws configure`` entering a profile's keys);
-    - once per ``aws configure migrate-to-credential-daemon`` run, before
+    - once per ``ConfigureMigrateToCredentialDaemonCommand`` run, before
       its list or plan.
 
     Nothing else prints it. For example, ``aws login`` with no terminal
@@ -1308,7 +1308,7 @@ _KEYS_ERROR_TEXTS = {
 
 
 class MigrateErrorCode(enum.Enum):
-    """Why aws configure migrate-to-credential-daemon didn't move a
+    """Why ``ConfigureMigrateToCredentialDaemonCommand`` didn't move a
     profile, for ``migrate_error``."""
 
     # args: (error,)

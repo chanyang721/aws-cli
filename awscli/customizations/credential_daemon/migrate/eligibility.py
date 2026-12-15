@@ -1,7 +1,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
-"""Whether aws configure migrate-to-credential-daemon moves a profile's access
-keys, and what happens to the plaintext copy."""
+"""Whether ``ConfigureMigrateToCredentialDaemonCommand`` moves a profile's
+access keys, and what happens to the plaintext copy."""
 
 import enum
 from dataclasses import dataclass

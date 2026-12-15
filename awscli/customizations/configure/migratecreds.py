@@ -1,6 +1,7 @@
 # Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
-"""aws configure migrate-to-credential-daemon."""
+"""The aws configure command that moves access keys into the credential
+daemon (``ConfigureMigrateToCredentialDaemonCommand``)."""
 
 import dataclasses
 import sys
@@ -30,17 +31,10 @@ from awscli.customizations.utils import uni_print
 
 
 class ConfigureMigrateToCredentialDaemonCommand(BasicCommand):
-    NAME = 'migrate-to-credential-daemon'
-    DESCRIPTION = BasicCommand.FROM_FILE(
-        'configure', 'migrate-to-credential-daemon', '_description.rst'
-    )
-    SYNOPSIS = (
-        'aws configure migrate-to-credential-daemon '
-        '[--profile profile-name | --all] [--yes]'
-    )
-    EXAMPLES = BasicCommand.FROM_FILE(
-        'configure', 'migrate-to-credential-daemon', '_examples.rst'
-    )
+    NAME = 'secure-credentials'
+    DESCRIPTION = BasicCommand.FROM_FILE('configure', NAME, '_description.rst')
+    SYNOPSIS = f'aws configure {NAME} [--profile profile-name | --all] [--yes]'
+    EXAMPLES = BasicCommand.FROM_FILE('configure', NAME, '_examples.rst')
     ARG_TABLE = [
         {
             'name': 'all',

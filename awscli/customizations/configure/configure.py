@@ -146,7 +146,7 @@ class ConfigureCommand(BasicCommand):
         {'name': 'sso-session', 'command_class': ConfigureSSOSessionCommand},
         {'name': 'mfa-login', 'command_class': ConfigureMFALoginCommand},
         {
-            'name': 'migrate-to-credential-daemon',
+            'name': ConfigureMigrateToCredentialDaemonCommand.NAME,
             'command_class': ConfigureMigrateToCredentialDaemonCommand,
         },
         {
